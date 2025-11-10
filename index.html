@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineList - Watchlist Movie Anda</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" data-page="home">
+                    <i class="fas fa-film"></i>
+                    <h1>Cine<span>List</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="home">Beranda</a></li>
+                        <li><a href="#" class="nav-link" data-page="movies">Film</a></li>
+                        <li><a href="#" class="nav-link" data-page="tv">Seri TV</a></li>
+                        <li><a href="#" class="nav-link" data-page="anime">Anime</a></li>
+                        <li><a href="#" class="nav-link" data-page="top10">Top 10</a></li>
+                        <li><a href="#" class="nav-link" data-page="watchlist">Watchlist</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">Tentang</a></li>
+                    </ul>
+                </nav>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Cari film atau seri...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home-page" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h2>Kelola Watchlist Film Anda</h2>
+                <p>Simpan, lacak, dan temukan rekomendasi film terbaik untuk ditonton. Buat daftar personal Anda dan nikmati pengeman menonton yang lebih terorganisir.</p>
+                <button class="btn" id="explore-btn">Jelajahi Film</button>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Popular Movies -->
+                <section class="movies-section">
+                    <div class="section-title">
+                        <h2>Film Populer</h2>
+                        <div class="filter-options">
+                            <select id="genre-filter">
+                                <option value="all">Semua Genre</option>
+                                <option value="action">Action</option>
+                                <option value="drama">Drama</option>
+                                <option value="comedy">Komedi</option>
+                                <option value="sci-fi">Sci-Fi</option>
+                            </select>
+                            <select id="sort-filter">
+                                <option value="newest">Terbaru</option>
+                                <option value="rating">Rating Tertinggi</option>
+                                <option value="popular">Paling Populer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="movies-grid" id="popular-movies">
+                        <!-- Movies will be loaded here by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Watchlist Preview -->
+                <section class="watchlist-section">
+                    <div class="section-title">
+                        <h2>Watchlist Saya</h2>
+                        <a href="#" class="btn btn-outline nav-link" data-page="watchlist">Lihat Semua</a>
+                    </div>
+
+                    <div class="empty-state" id="watchlist-empty">
+                        <i class="fas fa-film"></i>
+                        <h3>Watchlist Anda Masih Kosong</h3>
+                        <p>Tambahkan film favorit Anda ke watchlist untuk menandainya untuk ditonton nanti.</p>
+                        <button class="btn" style="margin-top: 20px;" id="explore-watchlist-btn">Jelajahi Film</button>
+                    </div>
+
+                    <div class="movies-grid" id="watchlist-preview" style="display: none;">
+                        <!-- Watchlist preview will be loaded here by JavaScript -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </section>
+
+    <!-- Movies Page -->
+    <section id="movies-page" class="page">
+        <div class="container">
+            <div class="main-content">
+                <div class="section-title">
+                    <h2>Semua Film</h2>
+                    <div class="filter-options">
+                        <select id="movies-genre-filter">
+                            <option value="all">Semua Genre</option>
+                            <option value="action">Action</option>
+                            <option value="drama">Drama</option>
+                            <option value="comedy">Komedi</option>
+                            <option value="sci-fi">Sci-Fi</option>
+                            <option value="horror">Horror</option>
+                            <option value="romance">Romantis</option>
+                            <option value="thriller">Thriller</option>
+                        </select>
+                        <select id="movies-year-filter">
+                            <option value="all">Semua Tahun</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                        </select>
+                        <select id="movies-sort-filter">
+                            <option value="newest">Terbaru</option>
+                            <option value="rating">Rating Tertinggi</option>
+                            <option value="title">A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="genre-filter" id="movies-genre-buttons">
+                    <!-- Genre buttons will be loaded here by JavaScript -->
+                </div>
+
+                <div class="movies-grid" id="all-movies">
+                    <!-- All movies will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TV Series Page -->
+    <section id="tv-page" class="page">
+        <div class="container">
+            <div class="main-content">
+                <div class="section-title">
+                    <h2>Seri TV Populer</h2>
+                    <div class="filter-options">
+                        <select id="tv-genre-filter">
+                            <option value="all">Semua Genre</option>
+                            <option value="drama">Drama</option>
+                            <option value="comedy">Komedi</option>
+                            <option value="sci-fi">Sci-Fi</option>
+                            <option value="crime">Crime</option>
+                            <option value="fantasy">Fantasi</option>
+                        </select>
+                        <select id="tv-sort-filter">
+                            <option value="popular">Paling Populer</option>
+                            <option value="rating">Rating Tertinggi</option>
+                            <option value="newest">Terbaru</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="genre-filter" id="tv-genre-buttons">
+                    <!-- Genre buttons will be loaded here by JavaScript -->
+                </div>
+
+                <div class="movies-grid" id="tv-series">
+                    <!-- TV series will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Anime Page -->
+    <section id="anime-page" class="page">
+        <div class="container">
+            <div class="main-content">
+                <div class="section-title">
+                    <h2>Anime Populer</h2>
+                    <div class="filter-options">
+                        <select id="anime-genre-filter">
+                            <option value="all">Semua Genre</option>
+                            <option value="action">Action</option>
+                            <option value="adventure">Adventure</option>
+                            <option value="comedy">Komedi</option>
+                            <option value="drama">Drama</option>
+                            <option value="fantasy">Fantasi</option>
+                            <option value="romance">Romantis</option>
+                        </select>
+                        <select id="anime-sort-filter">
+                            <option value="popular">Paling Populer</option>
+                            <option value="rating">Rating Tertinggi</option>
+                            <option value="newest">Terbaru</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="genre-filter" id="anime-genre-buttons">
+                    <!-- Genre buttons will be loaded here by JavaScript -->
+                </div>
+
+                <div class="movies-grid" id="anime-series">
+                    <!-- Anime will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top 10 Page -->
+    <section id="top10-page" class="page">
+        <div class="container">
+            <div class="main-content">
+                <div class="section-title">
+                    <h2>Top 10 Film dengan Rating Tertinggi</h2>
+                    <div class="filter-options">
+                        <select id="top10-type-filter">
+                            <option value="all">Semua Tipe</option>
+                            <option value="movie">Film</option>
+                            <option value="tv">Seri TV</option>
+                            <option value="anime">Anime</option>
+                        </select>
+                        <select id="top10-year-filter">
+                            <option value="alltime">All Time</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="top10-list" id="top10-list">
+                    <!-- Top 10 list will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Watchlist Page -->
+    <section id="watchlist-page" class="page">
+        <div class="container">
+            <div class="main-content">
+                <div class="section-title">
+                    <h2>Watchlist Saya</h2>
+                    <div class="filter-options">
+                        <select id="watchlist-type-filter">
+                            <option value="all">Semua Tipe</option>
+                            <option value="movie">Film</option>
+                            <option value="tv">Seri TV</option>
+                            <option value="anime">Anime</option>
+                        </select>
+                        <select id="watchlist-status-filter">
+                            <option value="all">Semua Status</option>
+                            <option value="unwatched">Belum Ditonton</option>
+                            <option value="watched">Sudah Ditonton</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="watchlist-stats">
+                    <div class="stat-card">
+                        <h3 id="total-watchlist">0</h3>
+                        <p>Total di Watchlist</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="watched-count">0</h3>
+                        <p>Sudah Ditonton</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="unwatched-count">0</h3>
+                        <p>Belum Ditonton</p>
+                    </div>
+                </div>
+
+                <div class="empty-state" id="watchlist-page-empty">
+                    <i class="fas fa-film"></i>
+                    <h3>Watchlist Anda Masih Kosong</h3>
+                    <p>Tambahkan film favorit Anda ke watchlist untuk menandainya untuk ditonton nanti.</p>
+                    <button class="btn" style="margin-top: 20px;" id="explore-watchlist-page-btn">Jelajahi Film</button>
+                </div>
+
+                <div class="movies-grid" id="watchlist-movies" style="display: none;">
+                    <!-- Watchlist movies will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about-page" class="page">
+        <div class="container">
+            <div class="main-content">
+                <h2 class="section-title">Tentang CineList</h2>
+                
+                <div class="about-content">
+                    <div class="about-section">
+                        <h3>Apa Itu CineList?</h3>
+                        <p>CineList adalah platform untuk mengelola watchlist film dan serial TV favorit Anda. Dengan CineList, Anda dapat menyimpan, melacak, dan menemukan rekomendasi film terbaik untuk ditonton. Buat daftar personal Anda dan nikmati pengeman menonton yang lebih terorganisir.</p>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3>Fitur Utama</h3>
+                        <ul>
+                            <li><strong>Watchlist Personal:</strong> Simpan film dan serial TV yang ingin Anda tonton nanti</li>
+                            <li><strong>Rekomendasi:</strong> Dapatkan rekomendasi film berdasarkan preferensi Anda</li>
+                            <li><strong>Filter dan Pencarian:</strong> Temukan konten dengan mudah menggunakan filter genre, tahun, dan rating</li>
+                            <li><strong>Tracking:</strong> Lacak film yang sudah dan belum Anda tonton</li>
+                            <li><strong>Trailer Integration:</strong> Tonton trailer film langsung di platform</li>
+                            <li><strong>UI/UX Responsif:</strong> Nikmati pengeman yang optimal di semua perangkat</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3>Tim Kami</h3>
+                        <p>CineList dikembangkan oleh tim pengembang yang passionate tentang film dan teknologi. Kami berkomitmen untuk memberikan pengeman terbaik bagi para pecinta film.</p>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3>Kontak</h3>
+                        <p>Jika Anda memiliki pertanyaan, saran, atau masukan, jangan ragu untuk menghubungi kami di:</p>
+                        <p>Email: info@cinelist.com<br>Telepon: (021) 1234-5678</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="video-container">
+                <iframe id="video-player" width="100%" height="100%" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+                <h3 id="video-title"></h3>
+                <p id="video-description"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Tentang CineList</h3>
+                    <p>CineList adalah platform untuk mengelola watchlist film dan serial TV favorit Anda. Temukan rekomendasi dan simpan daftar tontonan Anda.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Jelajahi</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Film Populer</a></li>
+                        <li><a href="#" class="nav-link" data-page="movies">Film Terbaru</a></li>
+                        <li><a href="#" class="nav-link" data-page="tv">Seri TV</a></li>
+                        <li><a href="#" class="nav-link" data-page="anime">Anime</a></li>
+                        <li><a href="#" class="nav-link" data-page="top10">Top 10</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Akun</h3>
+                    <ul>
+                        <li><a href="#">Profil Saya</a></li>
+                        <li><a href="#" class="nav-link" data-page="watchlist">Watchlist</a></li>
+                        <li><a href="#">Favorit</a></li>
+                        <li><a href="#">Riwayat</a></li>
+                        <li><a href="#">Pengaturan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Bantuan</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Hubungi Kami</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 CineList. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
