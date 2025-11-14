@@ -31,6 +31,12 @@
                     <i class="fas fa-search"></i>
                     <input type="text" id="search-input" placeholder="Cari film atau seri...">
                 </div>
+                <!-- User Menu -->
+                <div class="user-menu" id="user-menu">
+                    <a href="login.html" class="login-btn" id="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                </div>
             </div>
         </div>
     </header>
@@ -41,7 +47,7 @@
         <section class="hero">
             <div class="container">
                 <h2>Kelola Watchlist Film Anda</h2>
-                <p>Simpan, lacak, dan temukan rekomendasi film terbaik untuk ditonton. Buat daftar personal Anda dan nikmati pengeman menonton yang lebih terorganisir.</p>
+                <p>Simpan, lacak, dan temukan rekomendasi film terbaik untuk ditonton. Buat daftar personal Anda dan nikmati pengalaman menonton yang lebih terorganisir.</p>
                 <button class="btn" id="explore-btn">Jelajahi Film</button>
             </div>
         </section>
@@ -300,7 +306,7 @@
                 <div class="about-content">
                     <div class="about-section">
                         <h3>Apa Itu CineList?</h3>
-                        <p>CineList adalah platform untuk mengelola watchlist film dan serial TV favorit Anda. Dengan CineList, Anda dapat menyimpan, melacak, dan menemukan rekomendasi film terbaik untuk ditonton. Buat daftar personal Anda dan nikmati pengeman menonton yang lebih terorganisir.</p>
+                        <p>CineList adalah platform untuk mengelola watchlist film dan serial TV favorit Anda. Dengan CineList, Anda dapat menyimpan, melacak, dan menemukan rekomendasi film terbaik untuk ditonton. Buat daftar personal Anda dan nikmati pengalaman menonton yang lebih terorganisir.</p>
                     </div>
                     
                     <div class="about-section">
@@ -311,13 +317,13 @@
                             <li><strong>Filter dan Pencarian:</strong> Temukan konten dengan mudah menggunakan filter genre, tahun, dan rating</li>
                             <li><strong>Tracking:</strong> Lacak film yang sudah dan belum Anda tonton</li>
                             <li><strong>Trailer Integration:</strong> Tonton trailer film langsung di platform</li>
-                            <li><strong>UI/UX Responsif:</strong> Nikmati pengeman yang optimal di semua perangkat</li>
+                            <li><strong>UI/UX Responsif:</strong> Nikmati pengalaman yang optimal di semua perangkat</li>
                         </ul>
                     </div>
                     
                     <div class="about-section">
                         <h3>Tim Kami</h3>
-                        <p>CineList dikembangkan oleh tim pengembang yang passionate tentang film dan teknologi. Kami berkomitmen untuk memberikan pengeman terbaik bagi para pecinta film.</p>
+                        <p>CineList dikembangkan oleh tim pengembang yang passionate tentang film dan teknologi. Kami berkomitmen untuk memberikan pengalaman terbaik bagi para pecinta film.</p>
                     </div>
                     
                     <div class="about-section">
@@ -371,10 +377,10 @@
                 <div class="footer-column">
                     <h3>Akun</h3>
                     <ul>
-                        <li><a href="#">Profil Saya</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Daftar</a></li>
                         <li><a href="#" class="nav-link" data-page="watchlist">Watchlist</a></li>
                         <li><a href="#">Favorit</a></li>
-                        <li><a href="#">Riwayat</a></li>
                         <li><a href="#">Pengaturan</a></li>
                     </ul>
                 </div>
@@ -395,5 +401,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="auth.js"></script>
 </body>
 </html>
